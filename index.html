@@ -3,65 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy – Chicken Slingers</title>
+<title>Chicken Slingers – Pull back. Let go. BAWK!</title>
+<meta name="description" content="Chicken Slingers is a fast, funny launch game. Sling a chicken sky-high, flap, boost and dodge trains, planes and UFOs across 7 worlds.">
+<meta property="og:title" content="Chicken Slingers">
+<meta property="og:description" content="Sling a chicken sky-high! Flap, boost & dodge trains, planes and UFOs.">
+<meta property="og:image" content="images/feature.jpg">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#f4f8ff;color:#1d2b5c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
-  main{max-width:760px;margin:0 auto;padding:32px 20px 56px}
-  h1{font-size:2rem;margin:0 0 4px}
-  h2{font-size:1.2rem;margin:28px 0 6px}
-  .date{color:#5a6a90;margin:0 0 24px}
-  .box{background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 2px 10px rgba(29,43,92,.08)}
-  ul{padding-left:22px}
-  a{color:#2f6fd8}
-  footer{margin-top:36px;color:#5a6a90;font-size:.9rem}
+  :root{--navy:#1d2b5c;--sky:#2f8cff;--deep:#0b4fc9;--sun:#ffd23f;--orange:#ff8a1f;--cream:#fff8e8}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--navy);background:var(--cream);line-height:1.55}
+  h1,h2,h3,.btn,.brand{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;letter-spacing:.5px}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,4vw,40px);background:rgba(11,79,201,.92);backdrop-filter:blur(6px);color:#fff}
+  .brand{display:flex;align-items:center;gap:10px;font-size:1.25rem;text-decoration:none}
+  .brand img{width:36px;height:36px;border-radius:9px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .bar nav{display:flex;gap:18px;font-weight:800;font-size:.95rem}
+  .bar nav a{text-decoration:none;opacity:.9}
+  .bar nav a:hover{opacity:1;text-decoration:underline}
+  @media(max-width:560px){.bar nav a.hide-s{display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:clamp(40px,7vw,80px) 20px clamp(70px,10vw,110px);
+    background:radial-gradient(circle at 60% 35%,#c8f0ff 0,#4fb8ff 28%,var(--deep) 75%)}
+  .hero::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 60% 45%,rgba(255,255,255,.09) 0 9deg,transparent 9deg 20deg);pointer-events:none}
+  .hero>*{position:relative}
+  .hero .icon{width:clamp(110px,18vw,150px);height:auto;border-radius:24%;margin:0 auto 18px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.25);animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+  .hero h1{margin:0;font-size:clamp(2.8rem,9vw,5.2rem);line-height:.95;text-shadow:0 6px 0 var(--navy),0 10px 24px rgba(0,0,0,.25);-webkit-text-stroke:2px var(--navy)}
+  .hero h1 span{display:block;color:var(--sun)}
+  .hero .tag{font-family:"Lilita One",sans-serif;font-size:clamp(1.2rem,3.4vw,1.7rem);margin:18px 0 6px;text-shadow:0 3px 0 var(--navy)}
+  .hero p.lead{max-width:560px;margin:0 auto 26px;font-size:1.08rem;font-weight:600;opacity:.95}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:18px;font-size:1.25rem;text-decoration:none;color:var(--navy);background:var(--sun);box-shadow:0 6px 0 #c48a00;transition:transform .12s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c48a00}
+  .btn svg{width:26px;height:26px}
+  .btn small{display:block;font-family:Nunito,sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.3px;opacity:.75;line-height:1}
+  .soon{margin-top:12px;font-size:.9rem;font-weight:800;opacity:.85}
+  .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.95}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cloud.c1{width:160px;height:52px;left:4%;bottom:26px}.cloud.c1::before{width:76px;height:76px;left:22px;top:-38px}.cloud.c1::after{width:56px;height:56px;left:80px;top:-26px}
+  .cloud.c2{width:190px;height:58px;right:5%;bottom:18px}.cloud.c2::before{width:90px;height:90px;left:30px;top:-46px}.cloud.c2::after{width:64px;height:64px;left:104px;top:-30px}
+  .cloud.c3{width:110px;height:36px;right:12%;top:70px;opacity:.8}.cloud.c3::before{width:50px;height:50px;left:16px;top:-26px}.cloud.c3::after{width:40px;height:40px;left:52px;top:-18px}
+  @media(max-width:640px){.cloud.c3{display:none}}
+
+  /* sections */
+  section{padding:clamp(48px,7vw,80px) clamp(16px,4vw,40px)}
+  .wrap{max-width:1100px;margin:0 auto}
+  h2{font-size:clamp(2rem,5vw,2.8rem);margin:0 0 8px;text-align:center}
+  .sub{text-align:center;max-width:620px;margin:0 auto 36px;font-weight:600;opacity:.8}
+
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .card{background:#fff;border-radius:22px;padding:22px 20px;box-shadow:0 6px 0 rgba(29,43,92,.08),0 10px 30px rgba(29,43,92,.07);border:3px solid #ffe7a3}
+  .card .em{font-size:2.3rem;line-height:1;margin-bottom:10px}
+  .card h3{margin:0 0 6px;font-size:1.35rem}
+  .card p{margin:0;font-weight:600;opacity:.85}
+
+  .shots{background:linear-gradient(180deg,#e9f4ff,#d6ebff)}
+  .gallery{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;-webkit-overflow-scrolling:touch}
+  .gallery figure{flex:0 0 auto;width:min(230px,62vw);margin:0;scroll-snap-align:center;text-align:center}
+  .phone{border-radius:28px;padding:8px;background:var(--navy);box-shadow:0 12px 30px rgba(11,79,201,.25)}
+  .phone img{border-radius:21px;width:100%;aspect-ratio:9/16;object-fit:cover}
+  .gallery figcaption{margin-top:10px;font-family:"Lilita One",sans-serif;font-size:1.1rem}
+
+  .dodge{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .dodge .card{border-color:#cfe6ff}
+
+  .worlds{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .world{display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-family:"Lilita One",sans-serif;font-size:1.15rem;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+  .w1{background:#5cb53c}.w2{background:#e5b316}.w3{background:#d9612b}.w4{background:#6aa8d8}.w5{background:#ff7fb0}.w6{background:#c23a1a}.w7{background:#4a4f6e}
+
+  .banner{margin:0 auto;max-width:900px;border-radius:24px;overflow:hidden;box-shadow:0 12px 40px rgba(29,43,92,.18)}
+
+  .cta{text-align:center;color:#fff;background:linear-gradient(135deg,var(--orange),#ff5a3c)}
+  .cta h2{color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.15)}
+  .cta .btn{background:#fff}
+
+  footer{background:var(--navy);color:#cfd8f5;padding:34px 20px;text-align:center;font-weight:600}
+  footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-bottom:12px}
+  footer a{color:#fff;font-weight:800}
+  footer small{opacity:.75}
 </style>
 </head>
 <body>
-<main>
-  <h1>Privacy Policy</h1>
-  <p class="date">Chicken Slingers · Effective date: December 23, 2026</p>
 
-  <div class="box">
-    <p><strong>Summary:</strong> Chicken Slingers does not collect, store on any server, share, or sell any personal or usage data. The game works fully offline.</p>
+<header class="bar">
+  <a class="brand" href="#top"><img src="images/icon.png" alt="">Chicken Slingers</a>
+  <nav>
+    <a href="#how" class="hide-s">How to play</a>
+    <a href="#screens" class="hide-s">Screenshots</a>
+    <a href="https://zuboostudios.github.io/chicken-slingers-privacy-policy/">Privacy</a>
+  </nav>
+</header>
+
+<div class="hero" id="top">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <img class="icon" src="images/icon.png" alt="Chicken Slingers app icon: a chicken flying with a rocket backpack">
+  <h1>Chicken <span>Slingers!</span></h1>
+  <div class="tag">Pull back. Let go. BAWK! 🐔</div>
+  <p class="lead">Fire a brave little chicken out of a giant slingshot, then flap, steer and boost to see how far it can fly.</p>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.chickenslingers.game">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d2b5c" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+    <span><small>GET IT ON</small>Google Play</span>
+  </a>
+  <div class="soon">Free · No ads · Plays offline</div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How to play</h2>
+    <p class="sub">Quick runs, big laughs. Every launch flies a little further.</p>
+    <div class="how">
+      <div class="card"><div class="em">🎯</div><h3>Pull &amp; launch</h3><p>Drag back the slingshot and let go to fire your chicken into the sky.</p></div>
+      <div class="card"><div class="em">🪽</div><h3>Flap &amp; steer</h3><p>Tap to flap and stay airborne. Drag left and right to steer.</p></div>
+      <div class="card"><div class="em">🚀</div><h3>Boost!</h3><p>Fire your rocket backpack and leave a glowing afterburner trail.</p></div>
+      <div class="card"><div class="em">🌽</div><h3>Upgrade</h3><p>Grab corn on the way and spend it on stronger slings, jetpacks and better wings.</p></div>
+    </div>
   </div>
+</section>
 
-  <h2>Who we are</h2>
-  <p>Chicken Slingers (the "app") is a mobile game for Android developed by <strong>Zuboo Studios</strong> ("we", "us"). This policy explains how the app handles information.</p>
+<section class="shots" id="screens">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="sub">Swipe through some of the chaos.</p>
+    <div class="gallery">
+      <figure><div class="phone"><img src="images/shot-home.jpg" alt="Home screen with the slingshot and upgrades" loading="lazy"></div><figcaption>Get ready</figcaption></figure>
+      <figure><div class="phone"><img src="images/shot-aim.jpg" alt="Pulling back the slingshot" loading="lazy"></div><figcaption>Pull back</figcaption></figure>
+      <figure><div class="phone"><img src="images/shot-boost.jpg" alt="Rocket boosting through Sunny Fields" loading="lazy"></div><figcaption>Boost!</figcaption></figure>
+      <figure><div class="phone"><img src="images/shot-train.jpg" alt="Flying over a train in Lava Lands" loading="lazy"></div><figcaption>Dodge trains</figcaption></figure>
+      <figure><div class="phone"><img src="images/shot-snow.jpg" alt="Flying through Snowy Peaks" loading="lazy"></div><figcaption>Snowy Peaks</figcaption></figure>
+      <figure><div class="phone"><img src="images/shot-moon.jpg" alt="Flying on the Moon with Earth in the sky" loading="lazy"></div><figcaption>To the Moon</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-  <h2>Information we collect</h2>
-  <p>We do not collect any personal information or usage data. The app has no user accounts, no sign-in, no analytics, no advertising, and no crash-reporting services, and it does not connect to the internet.</p>
+<section>
+  <div class="wrap">
+    <h2>Dodge, bounce &amp; surf</h2>
+    <p class="sub">The road ahead is never boring.</p>
+    <div class="dodge">
+      <div class="card"><div class="em">🚂</div><h3>Trains</h3><p>Trains burst out of tunnels. Land on the roof for a TRAIN SURF bonus!</p></div>
+      <div class="card"><div class="em">✈️</div><h3>Planes &amp; birds</h3><p>Dodge planes towing silly banners and flocks of honking birds.</p></div>
+      <div class="card"><div class="em">🎈</div><h3>Bounce</h3><p>Bounce off hot-air balloons, haystacks and trampolines.</p></div>
+      <div class="card"><div class="em">💨</div><h3>Speed rings</h3><p>Fly through rings for a WHOOSH of extra speed.</p></div>
+      <div class="card"><div class="em">🍌</div><h3>Slippery stuff</h3><p>Slide across ice and puddles, and watch out for banana peels!</p></div>
+      <div class="card"><div class="em">😱</div><h3>Close calls</h3><p>Pull off near misses and stunts for bonus corn.</p></div>
+    </div>
+  </div>
+</section>
 
-  <h2>Information stored on your device</h2>
-  <p>To save your progress, the app stores a small amount of game data only on your own device, such as:</p>
-  <ul>
-    <li>Corn (in-game coins), best distance and number of runs</li>
-    <li>Upgrade levels</li>
-    <li>Sound and music settings</li>
-  </ul>
-  <p>This data never leaves your device and is not sent to us or anyone else. It is deleted when you clear the app's data or uninstall the app.</p>
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>7 worlds to fly through</h2>
+    <p class="sub">From the farm all the way to the Moon.</p>
+    <div class="worlds">
+      <div class="world w1">🌾 The Farm</div><div class="world w2">🌻 Sunny Fields</div><div class="world w3">🍂 Autumn Woods</div>
+      <div class="world w4">❄️ Snowy Peaks</div><div class="world w5">🍭 Candy Clouds</div><div class="world w6">🌋 Lava Lands</div><div class="world w7">🌙 The Moon</div>
+    </div>
+  </div>
+</section>
 
-  <h2>Permissions</h2>
-  <p>The app only requests the <strong>Vibrate</strong> permission, which is used for haptic feedback during gameplay. It does not access your location, contacts, camera, microphone, photos or files.</p>
+<section style="padding-top:0">
+  <div class="banner"><img src="images/feature.jpg" alt="Chicken Slingers: a chicken rocketing through the sky"></div>
+</section>
 
-  <h2>Sharing your score</h2>
-  <p>If you tap the share button, the app opens your device's standard share menu with a short message about your distance. You choose whether and where to share it. The app itself does not send this message anywhere.</p>
+<section class="cta">
+  <div class="wrap">
+    <h2>How far can YOUR chicken fly?</h2>
+    <p class="sub" style="opacity:.95">Free to play on Android. No ads, no accounts, no data collected.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.chickenslingers.game">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d2b5c" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+      <span><small>GET IT ON</small>Google Play</span>
+    </a>
+  </div>
+</section>
 
-  <h2>Third parties</h2>
-  <p>The app does not include third-party advertising, analytics or tracking tools, and we do not share or sell any data to third parties.</p>
+<footer>
+  <div class="links">
+    <a href="https://zuboostudios.github.io/chicken-slingers-privacy-policy/">Privacy Policy</a>
+    <a href="mailto:zuboostudios@gmail.com">Contact: zuboostudios@gmail.com</a>
+  </div>
+  <small>© 2026 Zuboo Studios.</small>
+</footer>
 
-  <h2>Children's privacy</h2>
-  <p>The app does not knowingly collect any personal information from anyone, including children under 13. Because no data is collected, no personal information from children is gathered, stored or shared.</p>
-
-  <h2>Data security and deletion</h2>
-  <p>Because we do not collect or hold any data, there is no data on our side to protect, keep or delete. You can remove all game data stored on your device at any time by clearing the app's storage in your device settings or by uninstalling the app.</p>
-
-  <h2>Changes to this policy</h2>
-  <p>If we change how the app handles information, for example by adding new features, we will update this policy and change the effective date above. We encourage you to review this page from time to time.</p>
-
-  <h2>Contact us</h2>
-  <p>If you have any questions about this privacy policy, please contact us at <a href="mailto:zuboostudios@gmail.com">zuboostudios@gmail.com</a>.</p>
-
-  <footer>© 2026 Zuboo Studios. Chicken Slingers.</footer>
-</main>
 </body>
 </html>
