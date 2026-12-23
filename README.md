@@ -1,2 +1,2 @@
-# chicken-slingers-privacy-policy
+# Chicken Slingers Website and Privacy Policy
 Privacy policy for Chicken Slingers Game
